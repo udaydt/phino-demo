@@ -251,6 +251,49 @@
   const refreshBtn = $('#refresh-logs');
   refreshBtn.addEventListener('click', loadLogs);
 
+  // Shared audio player — survives the 15s table re-render
+  const player = { audio: new Audio(), callId: null };
+  player.audio.addEventListener('ended', () => {
+    player.callId = null;
+    syncPlayButtons();
+  });
+  player.audio.addEventListener('timeupdate', () => {
+    if (!player.callId) return;
+    const label = document.querySelector(`.rec-time[data-call-id="${player.callId}"]`);
+    if (label) label.textContent = `${fmtSecs(player.audio.currentTime)}${player.audio.duration ? ' / ' + fmtSecs(player.audio.duration) : ''}`;
+  });
+
+  function fmtSecs(s) {
+    if (!isFinite(s)) return '0:00';
+    const m = Math.floor(s / 60);
+    const sec = String(Math.floor(s % 60)).padStart(2, '0');
+    return `${m}:${sec}`;
+  }
+
+  function syncPlayButtons() {
+    document.querySelectorAll('.play-btn').forEach((btn) => {
+      const active = player.callId === btn.dataset.callId && !player.audio.paused;
+      btn.classList.toggle('playing', active);
+      btn.title = active ? 'Pause recording' : 'Play recording';
+      btn.querySelector('.icon-play').classList.toggle('hidden', active);
+      btn.querySelector('.icon-pause').classList.toggle('hidden', !active);
+    });
+  }
+
+  $('#logs-body').addEventListener('click', (e) => {
+    const btn = e.target.closest('.play-btn');
+    if (!btn) return;
+    if (player.callId === btn.dataset.callId) {
+      if (player.audio.paused) player.audio.play();
+      else player.audio.pause();
+    } else {
+      player.audio.src = btn.dataset.url;
+      player.callId = btn.dataset.callId;
+      player.audio.play();
+    }
+    syncPlayButtons();
+  });
+
   async function loadLogs() {
     refreshBtn.classList.add('spinning');
     try {
@@ -267,7 +310,7 @@
   function renderLogs(calls) {
     const body = $('#logs-body');
     if (!calls || calls.length === 0) {
-      body.innerHTML = '<tr><td colspan="6" class="placeholder">No calls yet. Trigger your first demo call!</td></tr>';
+      body.innerHTML = '<tr><td colspan="7" class="placeholder">No calls yet. Trigger your first demo call!</td></tr>';
       return;
     }
     const botName = (id) => {
@@ -286,10 +329,29 @@
           <td class="mono">${escapeHtml(c.customerNumber || '—')}</td>
           <td><span class="status-badge ${statusClass}">${escapeHtml(c.status)}</span></td>
           <td class="mono">${formatDuration(c.startedAt, c.endedAt)}</td>
+          <td>${recordingCell(c)}</td>
           <td class="muted">${escapeHtml(prettifyReason(c.endedReason))}</td>
         </tr>`;
       })
       .join('');
+    syncPlayButtons();
+  }
+
+  function recordingCell(c) {
+    if (!c.recordingUrl) return '<span class="muted">—</span>';
+    const id = escapeHtml(c.id);
+    const url = escapeHtml(c.recordingUrl);
+    return `
+      <span class="rec-cell">
+        <button class="play-btn" data-call-id="${id}" data-url="${url}" title="Play recording">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        </button>
+        <span class="rec-time mono" data-call-id="${id}"></span>
+        <a class="rec-download" href="${url}" target="_blank" rel="noopener" title="Open / download recording">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+        </a>
+      </span>`;
   }
 
   function formatTime(iso) {

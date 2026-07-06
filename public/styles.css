@@ -411,7 +411,7 @@ main {
   backdrop-filter: blur(8px);
 }
 
-.logs-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.logs-table { width: 100%; border-collapse: collapse; min-width: 840px; }
 
 .logs-table th {
   text-align: left;
@@ -459,6 +459,40 @@ main {
 .status-unknown { background: var(--blue-soft); color: var(--text-muted); }
 
 @keyframes pulse { 50% { opacity: 0.3; } }
+
+/* Recording player */
+.rec-cell { display: inline-flex; align-items: center; gap: 8px; }
+
+.play-btn {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.play-btn:hover { background: var(--accent); color: var(--accent-text-on); }
+.play-btn.playing { background: var(--accent); color: var(--accent-text-on); }
+.play-btn svg { width: 14px; height: 14px; }
+
+.rec-time { font-size: 0.74rem; color: var(--text-muted); min-width: 0; }
+
+.rec-download {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
+.rec-download:hover { color: var(--accent); }
+.rec-download svg { width: 14px; height: 14px; }
 
 /* ============ Footer ============ */
 .footer {

@@ -152,6 +152,7 @@ const DEMO_CALLS = [];
       startedAt: new Date(t).toISOString(),
       endedAt: secs ? new Date(t + secs * 1000).toISOString() : null,
       createdAt: new Date(t - 8000).toISOString(),
+      recordingUrl: secs ? 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3' : null,
     });
   }
 })();
@@ -258,6 +259,10 @@ router.get('/calls', async (req, res) => {
         createdAt: c.createdAt || null,
         startedAt: c.startedAt || null,
         endedAt: c.endedAt || null,
+        recordingUrl:
+          (c.artifact && (c.artifact.recordingUrl || c.artifact.stereoRecordingUrl)) ||
+          c.recordingUrl ||
+          null,
       }))
     );
   } catch (err) {
