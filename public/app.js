@@ -73,7 +73,7 @@
       renderNumbers();
     } catch (err) {
       const box = $('#load-error');
-      box.textContent = `Could not load data from Vapi: ${err.message}. Check your VAPI_API_KEY in .env and restart the server.`;
+      box.textContent = `Could not load bots: ${err.message}. Check the API keys in .env and restart the server.`;
       box.classList.remove('hidden');
     }
   }
@@ -128,6 +128,7 @@
       if (bot.voice) meta.push(`<span>${escapeHtml(String(bot.voice))}</span>`);
       if (bot.model) meta.push(`<span>${escapeHtml(String(bot.model))}</span>`);
       card.innerHTML = `
+        ${providerTag(bot.provider)}
         <div class="bot-name">${escapeHtml(bot.name)}</div>
         <div class="bot-meta">${meta.join('')}</div>`;
       card.addEventListener('click', () => selectBot(bot, card));
@@ -140,27 +141,39 @@
     document.querySelectorAll('#bot-grid .bot-card').forEach((c) => c.classList.remove('active'));
     card.classList.add('active');
     $('#step-number').classList.remove('disabled');
+    renderNumbers();
     renderVarFields(bot);
     updateTriggerState();
   }
 
   // ------------------------- Step 3: numbers -------------------------
+  // Internal provider tag for reference only ("S" / "V") — never vendor names
+  function providerTag(provider) {
+    return provider ? `<span class="provider-tag">${escapeHtml(provider)}</span>` : '';
+  }
+
   function renderNumbers() {
     const select = $('#from-number');
+    const previous = select.value;
     select.innerHTML = '';
-    if (state.numbers.length === 0) {
+    // Each bot dials out from its own network — only show matching caller IDs
+    const numbers = state.selectedBot
+      ? state.numbers.filter((n) => (n.source || 'V') === (state.selectedBot.provider || 'V'))
+      : state.numbers;
+    if (numbers.length === 0) {
       const opt = document.createElement('option');
       opt.value = '';
-      opt.textContent = 'No phone numbers in your Vapi account';
+      opt.textContent = 'No caller numbers available';
       select.appendChild(opt);
       return;
     }
-    state.numbers.forEach((n) => {
+    numbers.forEach((n) => {
       const opt = document.createElement('option');
       opt.value = n.id;
       opt.textContent = n.name ? `${n.name} — ${n.number}` : n.number;
       select.appendChild(opt);
     });
+    if (previous && numbers.some((n) => n.id === previous)) select.value = previous;
   }
 
   // ------------------------- Step 4: variables -------------------------
@@ -325,7 +338,7 @@
         return `
         <tr>
           <td class="muted">${formatTime(c.createdAt || c.startedAt)}</td>
-          <td>${escapeHtml(botName(c.assistantId))}</td>
+          <td>${escapeHtml(botName(c.assistantId))} ${providerTag(c.provider)}</td>
           <td class="mono">${escapeHtml(c.customerNumber || '—')}</td>
           <td><span class="status-badge ${statusClass}">${escapeHtml(c.status)}</span></td>
           <td class="mono">${formatDuration(c.startedAt, c.endedAt)}</td>

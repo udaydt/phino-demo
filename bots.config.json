@@ -1,23 +1,35 @@
 {
-  "Hindi": [
-    "67cf7b2f-74d2-47a4-9d09-9dccbe98a039",
-    "f3232137-d8c5-4211-847c-9b2ec178f0cb",
-    "f7666c73-17f5-4091-a498-70a822e18cca",
-    "6cb0e0bd-0831-48e4-b063-1da9d8c98a63",
-    "cb3a3183-3e6f-4383-8b73-47a71cdaa882",
-    "f6221bd5-090d-45e2-8483-dac5af0c418c",
-    "f3856ab4-9c70-47e9-b9da-2c15347691cf",
-    "83c75712-9673-4c53-a618-7ba4ff79d9cd"
-  ],
-  "Gujarati": [
-    "573e6cc5-736d-4a59-8526-102e5feb7218",
-    "3dfbe5da-7f8c-4b45-bec0-df97c8c245ac",
-    "7aa46bab-8eee-4e8c-a690-3de914e2ddda",
-    "12c3bffc-7665-46e4-9dec-082e61c114a2"
-  ],
-  "Marathi": [
-    "92f4d18a-47ba-48c7-82f1-5973f0d32323",
-    "9b80fdfe-128a-49ad-929d-f16e2065ac62",
-    "d5093a9a-c670-40c3-b10b-eb856b832474"
-  ]
+  "vapi": {
+    "Hindi": [
+      "67cf7b2f-74d2-47a4-9d09-9dccbe98a039",
+      "f3232137-d8c5-4211-847c-9b2ec178f0cb",
+      "f7666c73-17f5-4091-a498-70a822e18cca",
+      "6cb0e0bd-0831-48e4-b063-1da9d8c98a63",
+      "cb3a3183-3e6f-4383-8b73-47a71cdaa882",
+      "f6221bd5-090d-45e2-8483-dac5af0c418c",
+      "f3856ab4-9c70-47e9-b9da-2c15347691cf",
+      "83c75712-9673-4c53-a618-7ba4ff79d9cd"
+    ],
+    "Gujarati": [
+      "573e6cc5-736d-4a59-8526-102e5feb7218",
+      "3dfbe5da-7f8c-4b45-bec0-df97c8c245ac",
+      "7aa46bab-8eee-4e8c-a690-3de914e2ddda",
+      "12c3bffc-7665-46e4-9dec-082e61c114a2"
+    ],
+    "Marathi": [
+      "92f4d18a-47ba-48c7-82f1-5973f0d32323",
+      "9b80fdfe-128a-49ad-929d-f16e2065ac62",
+      "d5093a9a-c670-40c3-b10b-eb856b832474"
+    ]
+  },
+  "sarvam": {
+    "Hindi": [
+      {
+        "id": "Rohan-Build-dbf3fb42-5aa4",
+        "name": "Rohan",
+        "variables": ["name", "firm_name"],
+        "appVersion": 2
+      }
+    ]
+  }
 }

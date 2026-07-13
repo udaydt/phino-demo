@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#050820" />
-  <title>CallBean — Vapi Demo Call Studio</title>
+  <title>CallBean — Demo Call Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -36,7 +36,7 @@
   </header>
 
   <div id="demo-banner" class="demo-banner hidden">
-    Demo mode — no <code>VAPI_API_KEY</code> found in <code>.env</code>. Showing sample bots &amp; logs; calls are simulated.
+    Demo mode — no API keys found in <code>.env</code>. Showing sample bots &amp; logs; calls are simulated.
   </div>
 
   <main>
@@ -65,7 +65,7 @@
         <div class="step-head"><span class="step-num">3</span><h2>Select number</h2></div>
         <div class="field-row">
           <div class="field">
-            <label for="from-number">Call from (your Vapi number)</label>
+            <label for="from-number">Call from (your caller ID)</label>
             <select id="from-number"></select>
           </div>
           <div class="field">
@@ -95,7 +95,7 @@
       <div class="logs-head">
         <div>
           <h1>Call <span class="accent">Logs</span></h1>
-          <p id="logs-meta">Recent calls from your Vapi account.</p>
+          <p id="logs-meta">Recent calls across your bots.</p>
         </div>
         <button id="refresh-logs" class="btn-ghost">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>

@@ -255,6 +255,7 @@ main {
 }
 
 .bot-card {
+  position: relative;
   text-align: left;
   background: var(--bg-raise);
   border: 1px solid var(--border);
@@ -265,6 +266,7 @@ main {
   font-family: 'Manrope', sans-serif;
   transition: all 0.18s ease;
 }
+.bot-card .provider-tag { position: absolute; top: 10px; right: 10px; }
 .bot-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .bot-card.active {
   border-color: var(--accent);
@@ -285,6 +287,25 @@ main {
   border-radius: 9999px;
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+/* Internal provider reference tag (S / V) — deliberately subtle */
+.provider-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-muted);
+  background: transparent;
+  vertical-align: middle;
 }
 
 /* Fields */
