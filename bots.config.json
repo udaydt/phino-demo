@@ -30,6 +30,14 @@
         "variables": ["name", "firm_name"],
         "appVersion": 2
       }
+    ],
+    "Gujarati": [
+      {
+        "id": "Apeksha-Gan-4320e5df-fa20",
+        "name": "Apeksha Gandhi Dental Clinic",
+        "variables": ["patient_name"],
+        "appVersion": 2
+      }
     ]
   }
 }
