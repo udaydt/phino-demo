@@ -37,6 +37,22 @@
         "name": "Apeksha Gandhi Dental Clinic",
         "variables": ["patient_name"],
         "appVersion": 2
+      },
+      {
+        "id": "Rohan-Apco--7c455079-5391",
+        "name": "Rohan (Apco Trucks)",
+        "variables": [
+          "name",
+          "call_type",
+          "truck_model",
+          "registration_number",
+          "lead_source",
+          "city_name",
+          "dealership_name",
+          "manager_name",
+          "dealer_phone"
+        ],
+        "appVersion": 2
       }
     ]
   }
