@@ -106,10 +106,21 @@ async function sarvam(url, options = {}) {
     data = text;
   }
   if (!res.ok) {
-    const message =
-      (data && typeof data === 'object' && (data.detail ? JSON.stringify(data.detail) : data.message)) ||
-      `Call service error (${res.status})`;
-    const err = new Error(typeof message === 'string' ? message : JSON.stringify(message));
+    // Error shape: { error: { message, type, code, data: { details } } }
+    let message;
+    if (data && typeof data === 'object') {
+      const e = data.error;
+      message =
+        (e && ((e.data && e.data.details) || e.message)) ||
+        (data.detail ? JSON.stringify(data.detail) : data.message);
+    }
+    if (!message && typeof data === 'string' && data.trim() && !data.trim().startsWith('<')) {
+      message = data.trim().slice(0, 300);
+    }
+    const err = new Error(
+      (typeof message === 'string' ? message : message && JSON.stringify(message)) ||
+        `Call service error (${res.status})`
+    );
     err.status = res.status;
     throw err;
   }
@@ -444,6 +455,7 @@ router.post('/call', async (req, res) => {
       const out = await sarvam(sarvamOutboundsUrl(), { method: 'POST', body: JSON.stringify(payload) });
       return res.json({ id: out.attempt_id, status: 'queued' });
     } catch (err) {
+      console.error(`S call trigger failed (bot ${sarvamBot.id}):`, err.status || '', err.message);
       return res.status(err.status || 500).json({ error: err.message });
     }
   }

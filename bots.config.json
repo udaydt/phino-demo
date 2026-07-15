@@ -29,6 +29,12 @@
         "name": "Rohan",
         "variables": ["name", "firm_name"],
         "appVersion": 2
+      },
+      {
+        "id": "Sakshi-Eich-3cf82926-ad9b",
+        "name": "Sakshi",
+        "variables": ["user_name"],
+        "appVersion": 2
       }
     ],
     "Gujarati": [
