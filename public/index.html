@@ -44,25 +44,20 @@
     <section id="tab-trigger" class="tab-panel active">
       <div class="hero">
         <h1>Trigger a <span class="accent">demo call</span> in seconds</h1>
-        <p>Pick a language, choose a bot, set the numbers, and let the AI do the talking.</p>
+        <p>Pick a bot, set the numbers, and let the AI do the talking.</p>
       </div>
 
       <div id="load-error" class="error-box hidden"></div>
 
-      <div class="step" id="step-language">
-        <div class="step-head"><span class="step-num">1</span><h2>Select language</h2></div>
-        <div id="language-chips" class="chips"></div>
-      </div>
-
-      <div class="step disabled" id="step-bot">
-        <div class="step-head"><span class="step-num">2</span><h2>Select bot</h2></div>
+      <div class="step" id="step-bot">
+        <div class="step-head"><span class="step-num">1</span><h2>Select bot</h2></div>
         <div id="bot-grid" class="bot-grid">
-          <p class="placeholder">Choose a language first.</p>
+          <p class="placeholder">Loading bots…</p>
         </div>
       </div>
 
       <div class="step disabled" id="step-number">
-        <div class="step-head"><span class="step-num">3</span><h2>Select number</h2></div>
+        <div class="step-head"><span class="step-num">2</span><h2>Select number</h2></div>
         <div class="field-row">
           <div class="field">
             <label for="from-number">Call from (your caller ID)</label>
@@ -77,7 +72,7 @@
       </div>
 
       <div class="step disabled" id="step-vars">
-        <div class="step-head"><span class="step-num">4</span><h2>Enter details</h2></div>
+        <div class="step-head"><span class="step-num">3</span><h2>Enter details</h2></div>
         <div id="var-fields" class="field-row"></div>
       </div>
 

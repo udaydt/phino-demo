@@ -1,7 +1,7 @@
 {
   "name": "callbean",
   "version": "1.0.0",
-  "description": "CallBean — trigger Vapi AI demo calls and view call logs",
+  "description": "CallBean — trigger AI demo calls and view call logs",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

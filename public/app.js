@@ -7,7 +7,6 @@
     bots: [],
     numbers: [],
     demoMode: false,
-    selectedLanguage: null,
     selectedBot: null,
     logsTimer: null,
   };
@@ -69,7 +68,7 @@
       state.bots = bots;
       state.numbers = numbers;
       if (config.demoMode) $('#demo-banner').classList.remove('hidden');
-      renderLanguages();
+      renderBots();
       renderNumbers();
     } catch (err) {
       const box = $('#load-error');
@@ -78,59 +77,20 @@
     }
   }
 
-  // ------------------------- Step 1: languages -------------------------
-  function renderLanguages() {
-    const counts = new Map();
-    state.bots.forEach((b) => counts.set(b.language, (counts.get(b.language) || 0) + 1));
-    const languages = [...counts.keys()].sort((a, b) => {
-      if (a === 'Other') return 1;
-      if (b === 'Other') return -1;
-      return a.localeCompare(b);
-    });
-
-    const wrap = $('#language-chips');
-    wrap.innerHTML = '';
-    if (languages.length === 0) {
-      wrap.innerHTML = '<p class="placeholder">No assistants found in your Vapi account.</p>';
-      return;
-    }
-    languages.forEach((lang) => {
-      const chip = document.createElement('button');
-      chip.className = 'chip';
-      chip.innerHTML = `${escapeHtml(lang)} <span class="count">${counts.get(lang)}</span>`;
-      chip.addEventListener('click', () => selectLanguage(lang, chip));
-      wrap.appendChild(chip);
-    });
-  }
-
-  function selectLanguage(lang, chip) {
-    state.selectedLanguage = lang;
-    state.selectedBot = null;
-    document.querySelectorAll('#language-chips .chip').forEach((c) => c.classList.remove('active'));
-    chip.classList.add('active');
-    $('#step-bot').classList.remove('disabled');
-    $('#step-number').classList.add('disabled');
-    $('#step-vars').classList.add('disabled');
-    renderBots();
-    updateTriggerState();
-  }
-
-  // ------------------------- Step 2: bots -------------------------
+  // ------------------------- Step 1: bots -------------------------
   function renderBots() {
     const grid = $('#bot-grid');
     grid.innerHTML = '';
-    const bots = state.bots.filter((b) => b.language === state.selectedLanguage);
-    bots.forEach((bot) => {
+    if (state.bots.length === 0) {
+      grid.innerHTML = '<p class="placeholder">No bots configured. Add them in bots.config.json.</p>';
+      return;
+    }
+    state.bots.forEach((bot) => {
       const card = document.createElement('button');
       card.className = 'bot-card';
-      const meta = [];
-      meta.push(`<span class="badge">${escapeHtml(bot.language)}</span>`);
-      if (bot.voice) meta.push(`<span>${escapeHtml(String(bot.voice))}</span>`);
-      if (bot.model) meta.push(`<span>${escapeHtml(String(bot.model))}</span>`);
       card.innerHTML = `
         ${providerTag(bot.provider)}
-        <div class="bot-name">${escapeHtml(bot.name)}</div>
-        <div class="bot-meta">${meta.join('')}</div>`;
+        <div class="bot-name">${escapeHtml(bot.name)}</div>`;
       card.addEventListener('click', () => selectBot(bot, card));
       grid.appendChild(card);
     });
@@ -146,8 +106,8 @@
     updateTriggerState();
   }
 
-  // ------------------------- Step 3: numbers -------------------------
-  // Internal provider tag for reference only ("S" / "V") — never vendor names
+  // ------------------------- Step 2: numbers -------------------------
+  // Internal provider tag for reference only ("S") — never vendor names
   function providerTag(provider) {
     return provider ? `<span class="provider-tag">${escapeHtml(provider)}</span>` : '';
   }
@@ -156,10 +116,7 @@
     const select = $('#from-number');
     const previous = select.value;
     select.innerHTML = '';
-    // Each bot dials out from its own network — only show matching caller IDs
-    const numbers = state.selectedBot
-      ? state.numbers.filter((n) => (n.source || 'V') === (state.selectedBot.provider || 'V'))
-      : state.numbers;
+    const numbers = state.numbers;
     if (numbers.length === 0) {
       const opt = document.createElement('option');
       opt.value = '';
@@ -176,7 +133,7 @@
     if (previous && numbers.some((n) => n.id === previous)) select.value = previous;
   }
 
-  // ------------------------- Step 4: variables -------------------------
+  // ------------------------- Step 3: variables -------------------------
   function renderVarFields(bot) {
     const wrap = $('#var-fields');
     wrap.innerHTML = '';
@@ -314,7 +271,7 @@
       renderLogs(calls);
       $('#logs-meta').textContent = `${calls.length} recent call${calls.length === 1 ? '' : 's'}${state.demoMode ? ' (demo data)' : ''} · auto-refreshes every 15s`;
     } catch (err) {
-      $('#logs-body').innerHTML = `<tr><td colspan="6" class="placeholder">Failed to load logs: ${escapeHtml(err.message)}</td></tr>`;
+      $('#logs-body').innerHTML = `<tr><td colspan="7" class="placeholder">Failed to load logs: ${escapeHtml(err.message)}</td></tr>`;
     } finally {
       refreshBtn.classList.remove('spinning');
     }

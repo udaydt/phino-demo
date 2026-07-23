@@ -7,5 +7,5 @@ const PORT = process.env.PORT || 3210;
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.listen(PORT, () => {
-  console.log(`CallBean running at http://localhost:${PORT}${DEMO_MODE ? '  (DEMO MODE — set VAPI_API_KEY in .env for live calls)' : ''}`);
+  console.log(`CallBean running at http://localhost:${PORT}${DEMO_MODE ? '  (DEMO MODE — set the SARVAM_* keys in .env for live calls)' : ''}`);
 });
