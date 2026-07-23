@@ -3,7 +3,7 @@
     {
       "id": "Rohan-Build-dbf3fb42-5aa4",
       "name": "Rohan",
-      "variables": ["name", "firm_name"],
+      "variables": ["name"],
       "appVersion": 2
     },
     {
@@ -15,7 +15,7 @@
     {
       "id": "Sakshi-Eich-913eb9ba-0b34",
       "name": "Sakshi_Eicher_Inbound_Demo",
-      "variables": [],
+      "variables": ["user_name"],
       "appVersion": 2
     },
     {
@@ -43,19 +43,19 @@
     {
       "id": "Jiffy-Spanc-aa813dbe-bd3d",
       "name": "Real-Estate Follow-up",
-      "variables": [],
+      "variables": ["firm_name", "name", "project_name"],
       "appVersion": 2
     },
     {
       "id": "Real-estate-3576d9f6-3b3d",
       "name": "Real-Estate Sales",
-      "variables": [],
+      "variables": ["name", "firm_name"],
       "appVersion": 2
     },
     {
       "id": "Real-Estate-d4bdd672-05bb",
       "name": "Real Estate Lead Verification",
-      "variables": [],
+      "variables": ["firm_name", "name", "enquiry_source"],
       "appVersion": 2
     }
   ]
