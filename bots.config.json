@@ -57,6 +57,12 @@
       "name": "Real Estate Lead Verification",
       "variables": ["firm_name", "name", "enquiry_source"],
       "appVersion": 2
+    },
+    {
+      "id": "GramPanchay-1af36c40-942b",
+      "name": "GramPanchayat",
+      "variables": ["panchayat_name", "citizen_name", "amount_due", "due_date"],
+      "appVersion": 2
     }
   ]
 }
