@@ -156,11 +156,8 @@ function botSummary(bot) {
 // Demo-mode mock data (used until an API key is set)
 // ---------------------------------------------------------------------------
 const DEMO_BOTS = [
-  { id: 'demo-a1', name: 'Real Estate Follow-up Bot', variables: ['name', 'firm_name'], provider: 'S' },
-  { id: 'demo-a2', name: 'Clinic Receptionist', variables: ['patient_name'], provider: 'S' },
-  { id: 'demo-a3', name: 'Jewellery Store Bot', variables: ['name', 'firm_name'], provider: 'S' },
-  { id: 'demo-a4', name: 'Salon Booking Bot', variables: ['name'], provider: 'S' },
-  { id: 'demo-a5', name: 'Loan Reminder Bot', variables: ['name', 'firm_name'], provider: 'S' },
+  { id: 'demo-a1', name: 'Sakshi', variables: ['user_name'], provider: 'S' },
+  { id: 'demo-a2', name: 'Sakshi Inbound', variables: ['user_name'], provider: 'S' },
 ];
 
 const DEMO_NUMBERS = [
@@ -173,9 +170,9 @@ const DEMO_CALLS = [];
   const samples = [
     ['demo-a1', '+919876543210', 'customer-ended-call', 184],
     ['demo-a2', '+919812345678', 'assistant-ended-call', 96],
-    ['demo-a3', '+917600174676', 'customer-did-not-answer', 0],
-    ['demo-a4', '+919922334455', 'customer-ended-call', 245],
-    ['demo-a5', '+918899776655', 'assistant-ended-call', 133],
+    ['demo-a1', '+917600174676', 'customer-did-not-answer', 0],
+    ['demo-a2', '+919922334455', 'customer-ended-call', 245],
+    ['demo-a1', '+918899776655', 'assistant-ended-call', 133],
   ];
   let t = Date.now() - 1000 * 60 * 14;
   for (const [assistantId, customerNumber, endedReason, secs] of samples) {

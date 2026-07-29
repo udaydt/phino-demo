@@ -1,13 +1,13 @@
-# ☕ CallBean
+# Phino.AI — Demo Call Studio
 
-Trigger **AI demo calls** from a simple web app, and watch the results in a live call-log view. Theme matched to [gap2growth.ai](https://gap2growth.ai/) with dark & light modes.
+Trigger **AI demo calls** from a simple web app, and watch the results in a live call-log view. Themed to the Phino.AI brand — indigo → violet → teal — with dark & light modes.
 
-CallBean fronts the call provider behind a CallBean-branded UI. Bots carry a small internal reference tag — **S** (Sarvam) — but no vendor branding is ever shown.
+Phino fronts the call provider behind a Phino-branded UI. Bots carry a small internal reference tag — **S** (Sarvam) — but no vendor branding is ever shown.
 
 ## Features
 
 - **Bot → Number** flow: pick a bot, set the numbers, trigger the call. Bots are declared in `bots.config.json`.
-- **Variable fields**: each bot's declared variables (`name`, `firm_name`, `patient_name`, …) are rendered as input fields automatically.
+- **Variable fields**: each bot's declared variables (`user_name`, …) are rendered as input fields automatically.
 - **Call Logs tab**: recent calls with status, duration, recording playback and ended reason; auto-refreshes every 15 seconds. Recordings are proxied through the backend so the browser never needs a key.
 - **Dark / light theme** toggle (preference remembered).
 - **Demo mode**: runs with sample data if no API key is configured — calls are simulated, nothing is dialed.
@@ -23,19 +23,32 @@ Open http://localhost:3210. Keys are read from `.env` (see `.env.example`).
 
 ## Bot mapping (`bots.config.json`)
 
-**Only bots listed here appear in the app.**
+**Only bots listed here appear in the app.** The app currently ships the two Sakshi agents:
 
 ```json
 {
   "sarvam": [
-    { "id": "<app-id>", "name": "Display Name", "variables": ["name", "firm_name"], "appVersion": 2 }
+    { "id": "Sakshi-Eich-3cf82926-ad9b", "name": "Sakshi", "variables": ["user_name"], "appVersion": 2 },
+    { "id": "Sakshi-Eich-913eb9ba-0b34", "name": "Sakshi Inbound", "variables": ["user_name"], "appVersion": 2 }
   ]
 }
 ```
 
-Sarvam has no agent-introspection API, so each bot declares its `id` (agent/app ID), CallBean display `name`, `variables` and `appVersion` in the config. Calls go out via the Instant Outbound API using the connection configured in `.env`.
+The provider has no agent-introspection API, so each bot declares its `id` (agent/app ID), Phino display `name`, `variables` and `appVersion` in the config. Calls go out via the Instant Outbound API using the connection configured in `.env`.
 
 Restart (or redeploy) after editing.
+
+## Brand
+
+| Token | Dark | Light |
+|---|---|---|
+| Background | `#070A20` | `#F5F4FB` |
+| Surface | `#101636` | `#FFFFFF` |
+| Text | `#EEF0FA` | `#0B1437` |
+| Accent (violet) | `#7C5CFF` | `#6236E0` |
+| Support (teal) | `#2DD4BF` | `#0FB5AC` |
+
+Brand gradient: `linear-gradient(125deg, #4A25C4, #7C5CFF, #14C8C0)` — used on the logo mark, the wordmark's `.AI`, active tabs, the primary button and gradient headline text. The logo mark lives at `public/logo.svg` and is also inlined in `public/index.html` (header) and as the favicon.
 
 ## Environment variables
 

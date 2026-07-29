@@ -1,7 +1,7 @@
 {
-  "name": "callbean",
+  "name": "phino-demo",
   "version": "1.0.0",
-  "description": "CallBean — trigger AI demo calls and view call logs",
+  "description": "Phino.AI — trigger AI demo calls and view call logs",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

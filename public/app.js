@@ -1,4 +1,4 @@
-/* CallBean frontend */
+/* Phino.AI frontend */
 (() => {
   'use strict';
 
@@ -15,14 +15,14 @@
 
   // ------------------------- Theme -------------------------
   const themeToggle = $('#theme-toggle');
-  const savedTheme = localStorage.getItem('callbean-theme');
+  const savedTheme = localStorage.getItem('phino-theme');
   if (savedTheme === 'light' || savedTheme === 'dark') {
     document.documentElement.dataset.theme = savedTheme;
   }
   themeToggle.addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('callbean-theme', next);
+    localStorage.setItem('phino-theme', next);
   });
 
   // ------------------------- Tabs -------------------------
